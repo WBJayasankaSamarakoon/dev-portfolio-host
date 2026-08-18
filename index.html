@@ -359,6 +359,20 @@
     .tech-chip span { font-size: 0.86rem; color: var(--text-secondary); font-family: 'Inter', sans-serif; font-weight: 500; white-space: nowrap; }
 
     /* PROJECTS */
+    #projects .sec-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-rows: auto auto;
+      grid-template-areas:
+        "label viewall"
+        "title viewall";
+      align-items: end;
+      gap: 4px 20px;
+      margin-bottom: 34px;
+    }
+    #projects .sec-label { grid-area: label; margin-bottom: 4px; }
+    #projects .sec-head-title { grid-area: title; }
+    #projects .view-all { grid-area: viewall; align-self: end; }
     .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .proj-card { background: rgba(255,255,255,0.02); border: 1px solid var(--border-plain); border-radius: 10px; overflow: hidden; transition: all 0.3s; display: flex; flex-direction: column; }
     .proj-card:hover { border-color: rgba(255,107,0,0.32); transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.5); }
@@ -537,8 +551,20 @@
       
       /* Mobile Section Header Alignment */
       .sec-head { margin-bottom: 22px; }
-      #projects .sec-head { flex-direction: row; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; }
-      #projects .sec-head .view-all { margin-left: auto; }
+      #projects .sec-head {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "label viewall"
+          "title title";
+        gap: 8px 12px;
+        align-items: center;
+        width: 100%;
+        margin-bottom: 22px;
+      }
+      #projects .sec-label { grid-area: label; margin-bottom: 0; }
+      #projects .sec-head-title { grid-area: title; font-size: 1.7rem; }
+      #projects .view-all { grid-area: viewall; justify-self: end; font-size: 0.82rem; white-space: nowrap; margin-left: 0; }
 
       /* Single column layout for cards */
       .services-grid { grid-template-columns: 1fr; gap: 14px; }
@@ -589,6 +615,12 @@
       .orb-wrap { width: 250px; height: 250px; }
       .profile-circle { width: 155px; height: 155px; }
       .code-float { top: -8px; right: -5px; font-size: 0.54rem; min-width: 135px; padding: 6px 9px; }
+      
+      #projects .sec-head {
+        gap: 6px 8px;
+      }
+      #projects .sec-head-title { font-size: 1.45rem; }
+      #projects .view-all { font-size: 0.76rem; }
     }
   </style>
 </head>
@@ -855,8 +887,9 @@
 <!-- PROJECTS -->
 <section id="projects" class="dark-bg">
   <div class="container">
-    <div class="sec-head anim anim-up" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;">
-      <div><div class="sec-label">FEATURED PROJECTS</div><div class="sec-head-title">Selected <span>Work</span></div></div>
+    <div class="sec-head anim anim-up">
+      <div class="sec-label">FEATURED PROJECTS</div>
+      <div class="sec-head-title">Selected <span>Work</span></div>
       <a href="#contact" class="view-all">VIEW ALL PROJECTS &rarr;</a>
     </div>
     <div class="projects-grid">
