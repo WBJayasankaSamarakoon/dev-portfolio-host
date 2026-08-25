@@ -3310,22 +3310,23 @@
             </div>
           </div>
           <div class="anim anim-right">
-            <form id="contact-form" class="contact-form" action="https://formsubmit.co/buddhikadevinfo@gmail.com" method="POST">
+            <form id="contact-form" class="contact-form" action="https://formsubmit.co/buddhikadevinfo@gmail.com"
+              method="POST">
               <input type="hidden" name="_subject" value="New message from Portfolio" />
               <input type="hidden" name="_captcha" value="false" />
               <input type="hidden" name="_template" value="table" />
               <!-- Anti-bot honeypot field -->
-              <input type="text" name="_honey" id="c-honey" style="display:none !important;" tabindex="-1" autocomplete="off" />
+              <input type="text" name="_honey" id="c-honey" style="display:none !important;" tabindex="-1"
+                autocomplete="off" />
               <div class="form-row">
-                <div class="form-group"><label>Your Name</label><input type="text" id="c-name" name="name" placeholder="John Doe"
-                    required maxlength="100" /></div>
+                <div class="form-group"><label>Your Name</label><input type="text" id="c-name" name="name"
+                    placeholder="John Doe" required maxlength="100" /></div>
                 <div class="form-group"><label>Your Email</label><input type="email" id="c-email" name="email"
                     placeholder="john@example.com" required maxlength="120" /></div>
               </div>
               <div class="form-group"><label>Your Message</label><textarea id="c-msg" name="message" rows="5"
                   placeholder="Tell me about your project..." required minlength="4" maxlength="3000"></textarea></div>
               <button type="submit" class="send-btn" id="send-btn">SEND MESSAGE &rarr;</button>
-              <p style="text-align:center;font-size:0.8rem;color:var(--text-dim);margin-top:10px;">Or email directly: <a href="mailto:buddhikadevinfo@gmail.com" style="color:var(--orange);text-decoration:none;">buddhikadevinfo@gmail.com</a></p>
             </form>
           </div>
         </div>
@@ -3561,22 +3562,10 @@
         return;
       }
 
-      // Handle local testing via file:// protocol
+      // If opened as local file://, allow standard form submission so FormSubmit can send/activate
       if (window.location.protocol === 'file:') {
-        e.preventDefault();
-        btn.textContent = 'Opening Email App...';
-        const mailtoSubject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-        const mailtoBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
-        window.location.href = `mailto:buddhikadevinfo@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
-        setTimeout(() => {
-          btn.innerHTML = '&#10003;&nbsp;Email App Opened!';
-          btn.style.cssText = 'background:rgba(255,107,0,0.12);color:var(--orange);border:1px solid rgba(255,107,0,0.3);';
-          if (nameInput) nameInput.value = '';
-          if (emailInput) emailInput.value = '';
-          if (msgInput) msgInput.value = '';
-          setTimeout(() => { btn.textContent = 'SEND MESSAGE \u2192'; btn.style = ''; }, 3500);
-        }, 1200);
-        return;
+        btn.textContent = 'Sending...';
+        return; // Proceeds with standard POST to https://formsubmit.co/buddhikadevinfo@gmail.com
       }
 
       e.preventDefault();
@@ -3613,19 +3602,11 @@
             btn.style = '';
           }, 3500);
         } else {
-          // Fallback to mailto if service fails
-          const mailtoSubject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-          const mailtoBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
-          window.location.href = `mailto:buddhikadevinfo@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
-          btn.textContent = 'Opening Email App...';
-          setTimeout(() => { btn.textContent = 'SEND MESSAGE \u2192'; btn.disabled = false; }, 3000);
+          // If AJAX response indicates unactivated or blocked, fallback to standard form POST
+          form.submit();
         }
       } catch (err) {
-        const mailtoSubject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-        const mailtoBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
-        window.location.href = `mailto:buddhikadevinfo@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
-        btn.textContent = 'Opening Email App...';
-        setTimeout(() => { btn.textContent = 'SEND MESSAGE \u2192'; btn.disabled = false; }, 3000);
+        form.submit();
       }
     });
   </script>
